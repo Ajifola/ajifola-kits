@@ -1,0 +1,17 @@
+#!/bin/sh
+
+set -eu
+
+case "${1:-}" in
+  --version)
+    echo "ajifola 1.0.0"
+    ;;
+  status)
+    echo "Checking Ajifola API..."
+    curl -fsS https://api.ajifola.example.com/v1/status
+    ;;
+  *)
+    echo "Usage: ajifola [--version | status]" >&2
+    exit 2
+    ;;
+esac

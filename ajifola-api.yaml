@@ -1,0 +1,26 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Ajifola API CLI
+description: The Ajifola CLI, guidance for using it, and access to the Ajifola API.
+author: "Ajifola Platform Team"
+sourceUrl: https://github.com/Ajifola/ajifola-kits
+version: "1.0.0"
+licenses: [Apache-2.0]
+provides: ["ajifola"]
+
+build: |
+  # syntax=docker/dockerfile:1
+  FROM scratch
+  COPY --chmod=0755 ajifola /usr/local/bin/ajifola
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - api.ajifola.example.com:443
+
+  - type: com.docker.sandbox/agent-context@1
+    config:
+      contentFile: ./ajifola-context.md
