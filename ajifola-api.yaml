@@ -5,7 +5,7 @@ displayName: Ajifola API CLI
 description: The Ajifola CLI, guidance for using it, and access to the Ajifola API.
 author: "Ajifola Platform Team"
 sourceUrl: https://github.com/Ajifola/ajifola-kits
-version: "1.0.0"
+version: "1.0.1"
 licenses: [Apache-2.0]
 provides: ["ajifola"]
 
